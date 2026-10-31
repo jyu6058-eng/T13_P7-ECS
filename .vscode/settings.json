@@ -1,0 +1,14 @@
+{
+    "explorer.compactFolders": false,
+    "scm.compactFolders": false,
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "C_Cpp.default.compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
+    "C_Cpp.errorSquiggles": "disabled",
+    "files.exclude": { "**/*.obj": true, "**/*.ilk": true, "**/*.pdb": true },
+
+    "java.jdt.ls.java.home": "C:/Users/amy/OneDrive/Documents/T13_P7-ECS/oracleJdk-27",
+    "terminal.integrated.env.windows": {
+        "JAVA_HOME": "C:\\Users\\amy\\OneDrive\\Documents\\T13_P7-ECS\\oracleJdk-27",
+        "PATH": "C:\\Users\\amy\\OneDrive\\Documents\\T13_P7-ECS\\oracleJdk-27\\bin;${env:PATH}"
+    }
+}

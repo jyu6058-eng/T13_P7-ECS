@@ -1,0 +1,9 @@
+# Oracle JDK install (~369 MB) - keep only test.java
+oracleJdk-27/*
+!oracleJdk-27/test.java
+
+# Build output
+*.exe
+*.o
+*.obj
+*.class
