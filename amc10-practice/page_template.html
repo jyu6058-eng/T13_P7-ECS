@@ -1,0 +1,541 @@
+<title>AMC 10 Technique Drills</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Original AMC 10 practice problems: three per technique across algebra, number theory, counting and probability, geometry, statistics and logic, with verified answers and worked solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+/* Layout: answer-sheet masthead, sticky filter bar, then a technique index beside one drill column, on graph paper. */
+:root {
+  --paper: #f3f5f9;
+  --grid: #e2e7f0;
+  --card: #ffffff;
+  --ink: #15213a;
+  --ink-2: #46536d;
+  --ink-3: #6f7c94;
+  --rule: #d3d9e4;
+  --drop: #c22f49;
+  --drop-wash: #fbe7ea;
+  --ok: #12704a;
+  --ok-wash: #ddf0e6;
+  --miss: #9c4b05;
+  --miss-wash: #fbecd9;
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+  --text: "STIX Two Text", "STIX Two", "Times New Roman", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --bar-h: 58px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0c1320; --grid: #141d30; --card: #111a2b; --ink: #e4e9f3; --ink-2: #a8b4ca; --ink-3: #7d8aa3;
+    --rule: #26324c; --drop: #ff7189; --drop-wash: #3a1822; --ok: #5bd096; --ok-wash: #0e3325;
+    --miss: #f3a557; --miss-wash: #3a2712; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0c1320; --grid: #141d30; --card: #111a2b; --ink: #e4e9f3; --ink-2: #a8b4ca; --ink-3: #7d8aa3;
+  --rule: #26324c; --drop: #ff7189; --drop-wash: #3a1822; --ok: #5bd096; --ok-wash: #0e3325;
+  --miss: #f3a557; --miss-wash: #3a2712; color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--paper);
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+:is(.choice, .chip, .reveal, .ghost, a, select):focus-visible { outline: 2px solid var(--drop); outline-offset: 2px; }
+
+/* ---------- masthead: an answer sheet's header, timing marks down the left edge */
+.mast { position: relative; background: var(--card); border-bottom: 2px solid var(--drop); }
+.mast::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px;
+  background: repeating-linear-gradient(to bottom, transparent 0 10px, var(--ink) 10px 15px);
+  opacity: .8;
+}
+.mast-inner { padding-block: 1.9rem 1.4rem; }
+.eyebrow {
+  margin: 0 0 .45rem; font-family: var(--mono); font-size: .74rem; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--drop);
+}
+h1 {
+  margin: 0 0 .7rem; font-family: var(--display); font-stretch: 72%; font-weight: 800;
+  font-size: clamp(2.15rem, 6.2vw, 3.5rem); line-height: .98; letter-spacing: -.005em;
+  text-transform: uppercase; text-wrap: balance;
+}
+.lede { margin: 0 0 1.3rem; max-width: 62ch; color: var(--ink-2); font-size: 1.04rem; }
+.board { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.8rem; }
+.stat { display: flex; align-items: baseline; gap: .45rem; }
+.stat-num {
+  font-family: var(--display); font-stretch: 85%; font-weight: 750; font-size: 1.65rem;
+  line-height: 1; font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: .9rem; color: var(--ink-3); }
+.meter {
+  flex: 1 1 160px; max-width: 260px; height: 8px; border-radius: 999px; overflow: hidden;
+  display: flex; background: var(--grid); box-shadow: inset 0 0 0 1px var(--rule);
+}
+.meter span { height: 100%; width: 0; transition: width .3s ease; }
+#m-ok { background: var(--ok); }
+#m-miss { background: var(--miss); }
+.reset-box { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-size: .9rem; color: var(--ink-2); }
+.ghost {
+  font-family: var(--display); font-weight: 600; font-size: .8rem; letter-spacing: .02em;
+  padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--rule);
+  background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.ghost:hover { border-color: var(--ink-2); color: var(--ink); }
+.ghost.danger { border-color: var(--drop); color: var(--drop); }
+.legend { margin: 1rem 0 0; font-size: .86rem; color: var(--ink-3); max-width: 70ch; }
+.legend b { font-weight: 600; color: var(--ink-2); }
+.mj-note { margin: .6rem 0 0; font-size: .86rem; color: var(--miss); }
+
+/* ---------- sticky filter bar */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--paper); border-bottom: 1px solid var(--rule);
+}
+.bar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; padding-block: .6rem; }
+.chips { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 2px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; font-family: var(--display); font-size: .8rem; font-weight: 600; letter-spacing: .015em;
+  padding: .36rem .78rem; border-radius: 999px; border: 1px solid var(--rule);
+  background: var(--card); color: var(--ink-2); white-space: nowrap; cursor: pointer;
+}
+.chip:hover { border-color: var(--ink-2); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.tiers { display: flex; gap: .4rem; align-items: center; padding: 2px; }
+.tiers-label { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.jump { flex: 1 1 170px; min-width: 0; }
+.jump select {
+  width: 100%;
+  font: 600 .8rem var(--display); padding: .38rem .6rem; border-radius: 6px; max-width: 100%;
+  border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+}
+@media (min-width: 960px) { .jump { display: none; } }
+
+/* ---------- layout */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-block: .5rem 4rem; }
+@media (min-width: 960px) { .layout { grid-template-columns: 236px minmax(0, 1fr); } }
+main { min-width: 0; max-width: 800px; }
+
+.index { display: none; }
+@media (min-width: 960px) {
+  .index {
+    display: block; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h) + 12px);
+    align-self: start; max-height: calc(100vh - var(--bar-h) - 32px); overflow: auto;
+    padding: 1.4rem .25rem 1rem 0;
+  }
+}
+.nav-list, .nav-list ol { list-style: none; margin: 0; padding: 0; }
+.nav-domain + .nav-domain { margin-top: 1rem; }
+.nav-domain > span {
+  display: block; margin: 0 0 .25rem .4rem; font-family: var(--display); font-size: .7rem; font-weight: 700;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3);
+}
+.nav-list a {
+  display: grid; grid-template-columns: 2.1rem minmax(0, 1fr) auto; align-items: center; gap: .35rem;
+  padding: .22rem .4rem; border-radius: 5px; color: var(--ink-2); text-decoration: none;
+  font-family: var(--display); font-size: .84rem; line-height: 1.25;
+}
+.nav-list a:hover { background: var(--card); color: var(--ink); }
+.nav-list a.current { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.nav-list .code { font-family: var(--mono); font-size: .72rem; color: var(--drop); }
+.dots { display: inline-flex; gap: 3px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--rule); display: inline-block; }
+.dot.ok { background: var(--ok); border-color: var(--ok); }
+.dot.late { background: var(--ok-wash); border-color: var(--ok); }
+.dot.miss { background: var(--miss); border-color: var(--miss); }
+
+/* ---------- categories and problem cards */
+.cat { display: flex; flex-direction: column; gap: 1rem; padding-top: 1.6rem; scroll-margin-top: calc(var(--bar-h) + 8px); }
+.cat + .cat { margin-top: 1.4rem; border-top: 1px solid var(--rule); }
+.cat-kicker {
+  margin: 0; font-family: var(--mono); font-size: .74rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.cat-kicker .code { color: var(--drop); font-weight: 500; margin-right: .3rem; }
+.cat-head h2 {
+  margin: .15rem 0 .45rem; font-family: var(--display); font-stretch: 86%; font-weight: 750;
+  font-size: 1.62rem; line-height: 1.12; text-wrap: balance;
+}
+.idea { margin: 0; max-width: 64ch; color: var(--ink-2); font-size: 1rem; }
+.idea-label {
+  font-family: var(--display); font-size: .7rem; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--drop); margin-right: .4rem;
+}
+
+.card {
+  container-type: inline-size;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 1.05rem 1.2rem 1rem; scroll-margin-top: calc(var(--bar-h) + 8px);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: .4rem .8rem; flex-wrap: wrap; margin-bottom: .55rem; }
+.pid { font-family: var(--mono); font-size: .8rem; font-weight: 500; color: var(--ink-2); }
+.tier { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--mono); font-size: .72rem; color: var(--ink-3); }
+.tier-name { color: var(--ink-2); }
+.bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.bars i { width: 4px; border-radius: 1px; background: var(--rule); }
+.bars i:nth-child(1) { height: 5px; }
+.bars i:nth-child(2) { height: 8.5px; }
+.bars i:nth-child(3) { height: 12px; }
+.bars i.on { background: var(--drop); }
+.stmt { margin: 0 0 .95rem; max-width: 66ch; font-size: 1.06rem; }
+
+/* answer bubbles: a five-column answer-sheet row */
+.choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .45rem; }
+.choice {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .32rem;
+  min-height: 4.4rem; padding: .5rem .2rem .45rem; border: 1px solid var(--rule); border-radius: 8px;
+  background: transparent; text-align: center; cursor: pointer; font-size: 1rem; line-height: 1.25;
+  transition: background-color .15s, border-color .15s, opacity .15s;
+}
+.choice-tex { max-width: 100%; overflow-wrap: anywhere; }
+@container (max-width: 520px) {
+  .choices.wide { grid-template-columns: minmax(0, 1fr); }
+  .choices.wide .choice {
+    flex-direction: row; justify-content: flex-start; gap: .7rem; min-height: 2.9rem;
+    padding: .35rem .8rem .35rem .45rem; border-radius: 999px; text-align: left;
+  }
+}
+.choice:hover { border-color: var(--drop); background: var(--drop-wash); }
+.bubble {
+  flex: none; display: inline-grid; place-items: center; width: 2.05rem; height: 1.4rem;
+  border: 1.5px solid var(--drop); border-radius: 50%;
+  font-family: var(--mono); font-size: .72rem; font-weight: 500; line-height: 1; color: var(--drop);
+}
+.choice.is-correct { border-color: var(--ok); background: var(--ok-wash); }
+.choice.is-correct .bubble { background: var(--ok); border-color: var(--ok); color: var(--card); }
+.choice.is-wrong { border-color: var(--miss); background: var(--miss-wash); }
+.choice.is-wrong .bubble { background: var(--miss); border-color: var(--miss); color: var(--card); }
+.choice.is-wrong .choice-tex { opacity: .6; }
+.card.solved .choice:not(.is-correct):not(.is-wrong) { opacity: .5; cursor: default; }
+.card.solved .choice:not(.is-correct):not(.is-wrong):hover { background: transparent; border-color: var(--rule); }
+.card.solved .choice { cursor: default; }
+
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem .9rem; flex-wrap: wrap; margin-top: .85rem; }
+.status { margin: 0; flex: 1 1 15rem; min-height: 1.5em; font-size: .95rem; color: var(--ink-2); }
+.status.ok { color: var(--ok); }
+.status.miss { color: var(--miss); }
+.reveal {
+  font-family: var(--display); font-weight: 600; font-size: .82rem; letter-spacing: .02em;
+  padding: .45rem .95rem; border-radius: 999px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.reveal:hover { background: var(--grid); }
+.reveal[aria-expanded="true"] { background: var(--ink); color: var(--card); }
+.solution { margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed var(--rule); }
+.answer-line { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .6rem; margin: 0 0 .5rem; font-family: var(--display); font-weight: 700; font-size: .95rem; }
+.bubble.filled { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.answer-val { font-family: var(--text); font-weight: 400; font-size: 1.04rem; margin-left: .3rem; }
+.sol-text { margin: 0; max-width: 66ch; }
+.empty { padding: 3rem 0; color: var(--ink-3); }
+
+.colophon { border-top: 1px solid var(--rule); padding-block: 1.4rem 2.4rem; color: var(--ink-3); font-size: .86rem; }
+.colophon p { margin: 0; max-width: 75ch; }
+
+mjx-container { font-size: 103% !important; }
+mjx-container[display="false"] { margin: 0 .04em; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .card { padding: .95rem .85rem .9rem; }
+  .stat-num { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+
+<header class="mast">
+  <div class="wrap mast-inner">
+    <p class="eyebrow">Practice set · {{N_PROBLEMS}} problems · {{N_CATS}} techniques</p>
+    <h1>AMC 10 Technique Drills</h1>
+    <p class="lede">Each technique that shows up on the AMC 10 gets three original problems, from warm-up to late-test difficulty. Pick an answer to check it, then open the worked solution. Every answer was recomputed independently by a verification script.</p>
+    <div class="board">
+      <div class="stat"><span class="stat-num" id="st-attempted">0</span><span class="stat-label">of {{N_PROBLEMS}} attempted</span></div>
+      <div class="stat"><span class="stat-num" id="st-first">0</span><span class="stat-label">right on the first try</span></div>
+      <div class="stat"><span class="stat-num" id="st-acc">–</span><span class="stat-label">first-try accuracy</span></div>
+      <div class="meter" role="img" aria-label="Progress" id="meter"><span id="m-ok"></span><span id="m-miss"></span></div>
+      <div class="reset-box">
+        <button type="button" class="ghost" id="reset">Reset progress</button>
+        <span id="reset-confirm" hidden>Clear every answer?
+          <button type="button" class="ghost danger" id="reset-yes">Clear</button>
+          <button type="button" class="ghost" id="reset-no">Keep</button></span>
+      </div>
+    </div>
+    <p class="legend"><b>Tiers</b> estimate where a problem would sit on the 25-question test: Tier 1 ≈ #1–10, Tier 2 ≈ #11–18, Tier 3 ≈ #19–25. Progress is saved in this browser only.</p>
+    <p class="mj-note" id="mj-note" hidden>The math typesetting library didn't load, so formulas appear as TeX source (for example <code>\frac{1}{2}</code> means one half).</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap bar-inner">
+    <div class="chips" role="group" aria-label="Filter by subject">{{CHIPS}}</div>
+    <div class="tiers" role="group" aria-label="Filter by tier">
+      <span class="tiers-label">Tier</span>
+      <button type="button" class="chip" data-tier="1" aria-pressed="true">1</button>
+      <button type="button" class="chip" data-tier="2" aria-pressed="true">2</button>
+      <button type="button" class="chip" data-tier="3" aria-pressed="true">3</button>
+    </div>
+    <label class="jump"><span class="sr">Jump to a technique</span>
+      <select id="jump"><option value="">Jump to a technique…</option>{{JUMP}}</select></label>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <nav class="index" aria-label="Techniques"><ol class="nav-list">{{NAV}}</ol></nav>
+  <main id="drills">
+    {{SECTIONS}}
+    <p class="empty" id="empty" hidden>No problems match these filters. Turn on a tier or pick another subject.</p>
+  </main>
+</div>
+
+<footer class="colophon">
+  <div class="wrap"><p>All problems were written for this set in the style of the AMC 10; none is copied from a past exam. A verification script recomputes every answer (brute force, exact arithmetic, coordinates, or numeric integration) and checks that it matches exactly one choice. Tier placements are estimates.</p></div>
+</footer>
+
+<script>
+(() => {
+  const KEY = 'amc10-drills-v1';
+  const $ = (s) => document.querySelector(s);
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } };
+
+  const cards = [...document.querySelectorAll('.card')];
+  const byId = Object.fromEntries(cards.map((c) => [c.dataset.id, c]));
+  const total = cards.length;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- math typesetting (MathJax loads after this script)
+  let mjQueue = Promise.resolve();
+  const mathReady = () => !!(window.MathJax && window.MathJax.typesetPromise);
+  function typeset(els) {
+    if (!mathReady()) return;
+    const todo = els.filter((el) => el && !el.dataset.typeset && el.offsetParent !== null);
+    if (!todo.length) return;
+    todo.forEach((el) => { el.dataset.typeset = '1'; });
+    mjQueue = mjQueue.then(() => window.MathJax.typesetPromise(todo)).catch((err) => console.warn(err));
+  }
+  function typesetVisible() {
+    document.querySelectorAll('.cat:not([hidden])').forEach((sec) => {
+      typeset([...sec.querySelectorAll('.idea, .card:not([hidden]) .stmt, .card:not([hidden]) .choices, .card:not([hidden]) .solution:not([hidden])')]);
+    });
+  }
+  window.__drillsMathReady = typesetVisible;
+  window.__drillsMathFailed = () => { $('#mj-note').hidden = false; };
+
+  // ---- progress
+  function entry(id) {
+    if (!state[id] || typeof state[id] !== 'object') state[id] = {};
+    if (!Array.isArray(state[id].tries)) state[id].tries = [];
+    return state[id];
+  }
+  function status(id) {
+    const s = state[id];
+    if (!s) return 'none';
+    const ans = byId[id] && byId[id].dataset.answer;
+    const tries = Array.isArray(s.tries) ? s.tries : [];
+    if (s.peeked) return tries.includes(ans) ? 'late' : 'miss';
+    if (tries.length) return tries[0] === ans ? 'ok' : tries.includes(ans) ? 'late' : 'miss';
+    return 'none';
+  }
+  function paint(card) {
+    const id = card.dataset.id;
+    const ans = card.dataset.answer;
+    const s = state[id] || {};
+    const tries = Array.isArray(s.tries) ? s.tries : [];
+    card.classList.toggle('solved', tries.includes(ans));
+    card.querySelectorAll('.choice').forEach((b) => {
+      const L = b.dataset.letter;
+      const picked = tries.includes(L);
+      b.classList.toggle('is-correct', picked && L === ans);
+      b.classList.toggle('is-wrong', picked && L !== ans);
+      b.setAttribute('aria-pressed', picked ? 'true' : 'false');
+    });
+    const k = status(id);
+    const st = card.querySelector('.status');
+    st.className = 'status' + (k === 'ok' || k === 'late' ? ' ok' : k === 'miss' ? ' miss' : '');
+    if (k === 'ok') st.textContent = 'Correct on the first try.';
+    else if (k === 'late' && s.peeked) st.textContent = 'Correct, after viewing the solution.';
+    else if (k === 'late') {
+      const n = tries.indexOf(ans);
+      st.textContent = `Correct after ${n} wrong ${n === 1 ? 'try' : 'tries'}.`;
+    } else if (tries.length) st.textContent = `(${tries[tries.length - 1]}) is not it. Try another choice or show the solution.`;
+    else if (s.peeked) st.textContent = 'Solution viewed before answering.';
+    else st.textContent = '';
+    const dot = document.querySelector(`.dot[data-for="${id}"]`);
+    if (dot) dot.className = 'dot' + (k === 'none' ? '' : ' ' + k);
+  }
+  function tally() {
+    let attempted = 0;
+    let ok = 0;
+    for (const c of cards) {
+      const k = status(c.dataset.id);
+      if (k !== 'none') attempted++;
+      if (k === 'ok') ok++;
+    }
+    $('#st-attempted').textContent = attempted;
+    $('#st-first').textContent = ok;
+    $('#st-acc').textContent = attempted ? Math.round((100 * ok) / attempted) + '%' : '–';
+    $('#m-ok').style.width = (100 * ok) / total + '%';
+    $('#m-miss').style.width = (100 * (attempted - ok)) / total + '%';
+    $('#meter').setAttribute('aria-label', `${attempted} of ${total} attempted, ${ok} right on the first try`);
+  }
+
+  $('#drills').addEventListener('click', (e) => {
+    const choice = e.target.closest('.choice');
+    if (choice) {
+      const card = choice.closest('.card');
+      const s = entry(card.dataset.id);
+      const L = choice.dataset.letter;
+      if (s.tries.includes(card.dataset.answer) || s.tries.includes(L)) return;
+      s.tries.push(L);
+      save(); paint(card); tally();
+      return;
+    }
+    const rev = e.target.closest('.reveal');
+    if (rev) {
+      const card = rev.closest('.card');
+      const sol = card.querySelector('.solution');
+      const opening = sol.hidden;
+      sol.hidden = !opening;
+      rev.setAttribute('aria-expanded', String(opening));
+      rev.textContent = opening ? 'Hide solution' : 'Show solution';
+      if (opening) {
+        const s = entry(card.dataset.id);
+        if (!s.tries.length && !s.peeked) { s.peeked = true; save(); paint(card); tally(); }
+        typeset([sol]);
+      }
+    }
+  });
+
+  // ---- filters
+  let domain = 'all';
+  const tiers = new Set(['1', '2', '3']);
+  function applyFilters() {
+    let shown = 0;
+    document.querySelectorAll('.cat').forEach((sec) => {
+      const domOk = domain === 'all' || sec.dataset.domain === domain;
+      let any = false;
+      sec.querySelectorAll('.card').forEach((c) => {
+        const vis = domOk && tiers.has(c.dataset.tier);
+        c.hidden = !vis;
+        if (vis) { any = true; shown++; }
+      });
+      sec.hidden = !any;
+    });
+    document.querySelectorAll('.nav-domain').forEach((li) => { li.hidden = !(domain === 'all' || li.dataset.domain === domain); });
+    $('#empty').hidden = shown > 0;
+    typesetVisible();
+  }
+  document.querySelectorAll('.chip[data-domain]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      domain = chip.dataset.domain;
+      document.querySelectorAll('.chip[data-domain]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.chip[data-tier]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const t = chip.dataset.tier;
+      if (tiers.has(t)) tiers.delete(t); else tiers.add(t);
+      chip.setAttribute('aria-pressed', String(tiers.has(t)));
+      applyFilters();
+    });
+  });
+  function showAll() {
+    domain = 'all';
+    ['1', '2', '3'].forEach((t) => tiers.add(t));
+    document.querySelectorAll('.chip[data-domain]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.domain === 'all')));
+    document.querySelectorAll('.chip[data-tier]').forEach((c) => c.setAttribute('aria-pressed', 'true'));
+    applyFilters();
+  }
+  function goTo(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (target.hidden || target.offsetParent === null) showAll();
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  $('#jump').addEventListener('change', (e) => { if (e.target.value) goTo(e.target.value); e.target.value = ''; });
+  document.querySelectorAll('.nav-list a').forEach((a) => {
+    a.addEventListener('click', (e) => { e.preventDefault(); goTo(a.getAttribute('href').slice(1)); });
+  });
+
+  // highlight the technique currently on screen in the index
+  if ('IntersectionObserver' in window) {
+    const links = new Map([...document.querySelectorAll('.nav-list a')].map((a) => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          links.forEach((a) => a.classList.remove('current'));
+          const a = links.get(en.target.id);
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.cat').forEach((sec) => io.observe(sec));
+  }
+
+  // ---- reset with an in-page confirmation
+  const resetBtn = $('#reset');
+  const confirmBox = $('#reset-confirm');
+  resetBtn.addEventListener('click', () => { resetBtn.hidden = true; confirmBox.hidden = false; $('#reset-no').focus(); });
+  $('#reset-no').addEventListener('click', () => { confirmBox.hidden = true; resetBtn.hidden = false; resetBtn.focus(); });
+  $('#reset-yes').addEventListener('click', () => {
+    state = {};
+    save();
+    cards.forEach(paint);
+    tally();
+    confirmBox.hidden = true;
+    resetBtn.hidden = false;
+    resetBtn.focus();
+  });
+
+  // keep sticky offsets in step with the filter bar's real height
+  const bar = document.querySelector('.bar');
+  const setBarH = () => document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+  setBarH();
+  window.addEventListener('resize', setBarH);
+
+  cards.forEach(paint);
+  tally();
+  if (mathReady()) typesetVisible();
+})();
+</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    typeset: false,
+    pageReady: () => window.MathJax.startup.defaultPageReady().then(() => {
+      if (window.__drillsMathReady) window.__drillsMathReady();
+    })
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" onerror="window.__drillsMathFailed &amp;&amp; window.__drillsMathFailed()"></script>

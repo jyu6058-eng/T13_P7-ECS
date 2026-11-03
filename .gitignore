@@ -7,3 +7,6 @@ oracleJdk-27/*
 *.o
 *.obj
 *.class
+
+# Python bytecode
+__pycache__/
