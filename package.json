@@ -1,0 +1,7 @@
+{
+  "name": "t13-p7-ecs",
+  "private": true,
+  "dependencies": {
+    "game-anything": "git+https://github.com/HKUDS/Game-Anything.git#3ea5ffcea0e3a1b1c567d452efad6d3ba6def7cc"
+  }
+}

@@ -7,3 +7,7 @@ oracleJdk-27/*
 *.o
 *.obj
 *.class
+
+# Game-Anything (reinstall with: npm install)
+node_modules/
+.ga-tmp/
